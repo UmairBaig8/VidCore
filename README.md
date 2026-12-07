@@ -23,7 +23,7 @@
 
 VidCore is a **multi-agent LLM orchestration framework** for sports video intelligence. It samples frames from a video, routes them through specialized vision-language agents (scene detection, event detection, scoreboard OCR, tactical reasoning, commentary, summarization), and produces structured match reports, interactive timelines, and automatically cut highlight reels.
 
-**Why it's different:** Adaptive agent routing skips LLM calls on generic play frames, calling the full pipeline only on key moments. This eliminates ~70% of LLM invocations while preserving accuracy.
+**Why it's different:** Adaptive agent routing skips LLM calls on generic play frames, calling the full pipeline only on key moments. The project reports approximately 70% fewer LLM invocations in its development experiments; the reduction and accuracy depend on the video, model and routing configuration. Reproducible evaluation is still needed.
 
 Built on **Qwen3-VL-32B** via vLLM, with a premium real-time WebSocket dashboard for live monitoring.
 
@@ -123,8 +123,8 @@ Video Frame
 ### 1. Clone & Setup
 
 ```bash
-git clone https://github.com/UmairBaig8/VisionCore.git
-cd VisionCore
+git clone https://github.com/UmairBaig8/VidCore.git
+cd VidCore
 
 python3 -m venv .venv
 source .venv/bin/activate
@@ -146,7 +146,7 @@ pip install vllm --extra-index-url https://download.pytorch.org/whl/cpu
 
 ```bash
 vllm serve Qwen/Qwen3-VL-32B-Instruct \
-  --host 0.0.0.0 \
+  --host 127.0.0.1 \
   --port 8000 \
   --dtype auto \
   --max-model-len 32768 \
@@ -250,10 +250,12 @@ sample_interval: 0.5
 ```bash
 python tests.py              # Full suite (requires vLLM)
 python tests.py --quick      # Skip LLM connectivity checks
-python test_api.py           # API smoke tests
+python test_api.py           # API smoke tests (review printed failures)
 ```
 
 ---
+
+For local development, use trusted videos and keep the inference server and API on a trusted network. Do not expose the upload or analysis API publicly without reviewing authentication, resource limits and file handling. See [CONTRIBUTING.md](CONTRIBUTING.md) and [SECURITY.md](SECURITY.md). Test reliability improvements are tracked in [#1](https://github.com/UmairBaig8/VidCore/issues/1).
 
 ## 🗂️ Project Structure
 
